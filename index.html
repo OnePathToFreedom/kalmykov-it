@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalmykov IT — Intelligente Automatisierung für moderne Unternehmen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D12;
+    --paper:#FFFFFF;
+    --mist:#F6F7F9;
+    --accent:#2F5FF6;
+    --accent-dim:#E8EDFE;
+    --line:#E4E6EB;
+    --muted:#6B7280;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--accent);color:#fff;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  @media(prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{font-weight:700;font-size:17px;letter-spacing:-0.01em;display:flex;align-items:center;gap:9px;}
+  .logo-mark{width:22px;height:22px;flex-shrink:0;}
+  .nav-links{display:flex;gap:36px;font-size:14.5px;font-weight:500;}
+  .nav-links a{color:var(--ink);opacity:0.72;transition:opacity .2s;position:relative;}
+  .nav-links a:hover{opacity:1;}
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  .lang-toggle{
+    display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+  }
+  .lang-toggle button{
+    padding:5px 11px;border-radius:999px;border:none;background:transparent;cursor:pointer;
+    color:var(--muted);transition:all .2s;
+  }
+  .lang-toggle button.active{background:var(--ink);color:#fff;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;
+    cursor:pointer;border:1px solid transparent;transition:all .22s cubic-bezier(.4,0,.2,1);
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 8px 20px -6px rgba(47,95,246,.5);}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-lg{padding:15px 28px;font-size:15.5px;}
+
+  /* HERO */
+  .hero{
+    padding:96px 0 60px;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    color:var(--accent);background:var(--accent-dim);
+    padding:6px 12px;border-radius:999px;margin-bottom:22px;letter-spacing:.02em;
+  }
+  .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);
+    line-height:1.06;font-weight:700;letter-spacing:-0.025em;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.sub{font-size:18px;color:var(--muted);line-height:1.55;max-width:480px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;}
+  .hero-proof{display:flex;gap:28px;font-size:13px;color:var(--muted);flex-wrap:wrap;}
+  .hero-proof span{display:flex;align-items:center;gap:7px;}
+  .hero-proof svg{width:15px;height:15px;color:var(--accent);flex-shrink:0;}
+
+  /* Hero visual - animated node graph */
+  .hero-visual{
+    position:relative;aspect-ratio:1/0.92;
+    background:var(--mist);border-radius:24px;border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-visual svg{width:100%;height:100%;}
+  .flow-dot{filter:drop-shadow(0 0 5px rgba(47,95,246,.7));}
+
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:16.5px;line-height:1.6;}
+  .divider{height:1px;background:var(--line);width:100%;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;}
+  .service-card{background:#fff;padding:38px 32px;transition:background .25s;}
+  .service-card:hover{background:var(--mist);}
+  .service-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:22px;}
+  .service-card h3{font-size:19px;font-weight:600;margin-bottom:12px;letter-spacing:-0.01em;}
+  .service-card > p{font-size:14.5px;color:var(--muted);line-height:1.55;margin-bottom:22px;}
+  .service-list{display:flex;flex-direction:column;gap:9px;}
+  .service-list li{font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:9px;opacity:0.82;}
+  .service-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+  /* WHY */
+  .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+  .why-card{padding-top:22px;border-top:2px solid var(--ink);}
+  .why-card svg{width:22px;height:22px;color:var(--accent);margin-bottom:18px;}
+  .why-card h3{font-size:15.5px;font-weight:600;margin-bottom:9px;letter-spacing:-0.005em;}
+  .why-card p{font-size:13.5px;color:var(--muted);line-height:1.55;}
+
+  /* TECH */
+  .tech-band{background:var(--ink);color:#fff;}
+  .tech-band .section-head p{color:rgba(255,255,255,.6);}
+  .tech-band .eyebrow{background:rgba(255,255,255,.1);color:#9db3ff;}
+  .tech-marquee{
+    position:relative;overflow:hidden;width:100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  }
+  .tech-track{display:flex;width:max-content;gap:16px;animation:marquee 38s linear infinite;}
+  .tech-marquee:hover .tech-track{animation-play-state:paused;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .tech-card{
+    display:flex;align-items:center;gap:13px;flex-shrink:0;
+    background:#0f1218;border:1px solid rgba(255,255,255,.1);border-radius:14px;
+    padding:17px 24px;min-width:190px;
+    transition:transform .25s cubic-bezier(.2,.7,.3,1), border-color .25s, background .25s;
+  }
+  .tech-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);background:#151a24;}
+  .tech-card svg{width:26px;height:26px;flex-shrink:0;}
+  .tech-card span{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);white-space:nowrap;}
+
+  /* PROCESS */
+  .process-list{display:flex;flex-direction:column;}
+  .process-row{
+    display:grid;grid-template-columns:90px 1fr;gap:28px;padding:30px 0;
+    border-top:1px solid var(--line);align-items:baseline;
+  }
+  .process-row:last-child{border-bottom:1px solid var(--line);}
+  .process-idx{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);}
+  .process-row h3{font-size:19px;font-weight:600;margin-bottom:8px;letter-spacing:-0.01em;}
+  .process-row p{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:560px;}
+
+  /* FAQ */
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-size:16.5px;font-weight:600;color:var(--ink);font-family:inherit;letter-spacing:-0.005em;
+  }
+  .faq-q svg{width:18px;height:18px;flex-shrink:0;transition:transform .25s;color:var(--muted);}
+  .faq-item.open .faq-q svg{transform:rotate(45deg);color:var(--accent);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{color:var(--muted);font-size:15px;line-height:1.6;padding-bottom:24px;max-width:640px;}
+
+  /* CONTACT CTA */
+  .contact-cta{
+    background:var(--ink);color:#fff;border-radius:28px;padding:64px 56px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden;
+  }
+  .contact-cta::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(600px circle at 85% 20%, rgba(47,95,246,.35), transparent 60%);
+    pointer-events:none;
+  }
+  .contact-cta h2{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-0.02em;margin-bottom:14px;position:relative;}
+  .contact-cta p{color:rgba(255,255,255,.65);font-size:15.5px;line-height:1.6;max-width:440px;position:relative;}
+  .contact-info{display:flex;flex-direction:column;gap:16px;position:relative;}
+  .contact-info a{
+    display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;
+    padding:16px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;transition:background .2s;
+  }
+  .contact-info a:hover{background:rgba(255,255,255,.12);}
+  .contact-info svg{width:17px;height:17px;color:var(--accent);flex-shrink:0;}
+  .contact-cta .btn-primary{background:#fff;color:var(--ink);margin-top:6px;position:relative;}
+  .contact-cta .btn-primary:hover{background:var(--accent);color:#fff;}
+
+  footer{padding:48px 0 60px;}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap;gap:16px;}
+  .footer-links{display:flex;gap:24px;}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1);}
+  [data-reveal].visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;padding-top:64px;}
+    .hero-visual{order:-1;aspect-ratio:16/10;}
+    .services-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .tech-card{padding:14px 18px;min-width:160px;}
+    .process-row{grid-template-columns:1fr;gap:8px;}
+    .contact-cta{grid-template-columns:1fr;padding:44px 28px;}
+    .nav-links{display:none;}
+    .wrap{padding:0 20px;}
+  }
+  @media(max-width:560px){
+    .why-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0B0D12"/><path d="M7 12L11 8M11 8L15 12M11 8V17" stroke="#2F5FF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="brand">Kalmykov IT</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services" data-i18n="nav.services">Leistungen</a>
+      <a href="#why" data-i18n="nav.why">Warum wir</a>
+      <a href="#tech" data-i18n="nav.tech">Technologie</a>
+      <a href="#process" data-i18n="nav.process">Prozess</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#contact" class="btn btn-primary" data-i18n="nav.cta">Beratung anfragen</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:96px;">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">KI-Automatisierung für den deutschen Mittelstand</span></div>
+      <h1 data-i18n="hero.h1">Automatisierung, die <span class="accent">denkt</span> — nicht nur ausführt.</h1>
+      <p class="sub" data-i18n="hero.sub">Wir bauen KI-Agenten und Workflow-Systeme, die repetitive Arbeit übernehmen und Ihrem Team Zeit für das Wesentliche zurückgeben.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Kostenlose Erstberatung</a>
+        <a href="#services" class="btn btn-ghost btn-lg" data-i18n="hero.cta2">Leistungen ansehen</a>
+      </div>
+      <div class="hero-proof">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.proof1">Individuelle Lösungen</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.proof2">Transparente Preise</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hero.proof3">Made in Germany</span></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 480 440" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2F5FF6" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#2F5FF6" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <!-- connector lines -->
+        <g stroke="url(#lineGrad)" stroke-width="1.6" fill="none">
+          <path id="p1" d="M70 110 L190 110 L190 200"/>
+          <path id="p2" d="M190 200 L310 200 L310 120"/>
+          <path id="p3" d="M190 200 L190 300 L90 300"/>
+          <path id="p4" d="M190 200 L280 200 L280 320 L390 320"/>
+          <path id="p5" d="M310 120 L410 120"/>
+        </g>
+        <!-- traveling pulses -->
+        <circle r="4" fill="#2F5FF6" class="flow-dot"><animateMotion dur="3.4s" repeatCount="indefinite" path="M70 110 L190 110 L190 200 L310 200 L310 120 L410 120"/></circle>
+        <circle r="4" fill="#2F5FF6" class="flow-dot"><animateMotion dur="4.2s" begin="0.6s" repeatCount="indefinite" path="M190 200 L190 300 L90 300"/></circle>
+        <circle r="4" fill="#2F5FF6" class="flow-dot"><animateMotion dur="3.8s" begin="1.2s" repeatCount="indefinite" path="M190 200 L280 200 L280 320 L390 320"/></circle>
+        <!-- nodes -->
+        <g>
+          <circle cx="70" cy="110" r="26" fill="#fff" stroke="#E4E6EB"/>
+          <text x="70" y="115" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#0B0D12">Input</text>
+
+          <circle cx="190" cy="200" r="30" fill="#0B0D12"/>
+          <text x="190" y="197" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">AI</text>
+          <text x="190" y="209" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">Agent</text>
+
+          <circle cx="310" cy="120" r="24" fill="#fff" stroke="#E4E6EB"/>
+          <text x="310" y="124" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#0B0D12">CRM</text>
+
+          <circle cx="410" cy="120" r="20" fill="#E8EDFE" stroke="#2F5FF6"/>
+          <text x="410" y="124" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#2F5FF6">✓</text>
+
+          <circle cx="90" cy="300" r="24" fill="#fff" stroke="#E4E6EB"/>
+          <text x="90" y="304" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#0B0D12">Mail</text>
+
+          <circle cx="390" cy="320" r="24" fill="#fff" stroke="#E4E6EB"/>
+          <text x="390" y="324" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#0B0D12">ERP</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services" data-reveal>
+    <div class="section-head">
+      <div class="eyebrow" style="background:var(--accent-dim);color:var(--accent);"><span data-i18n="services.eyebrow">Leistungen</span></div>
+      <h2 data-i18n="services.h2">Drei Wege zu einem effizienteren Unternehmen</h2>
+      <p data-i18n="services.p">Von einzelnen KI-Agenten bis zur vollständigen digitalen Transformation — wir passen den Umfang an Ihr Unternehmen an.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01 / 03</div>
+        <h3 data-i18n="services.s1.title">KI-Automatisierung</h3>
+        <p data-i18n="services.s1.desc">Intelligente Systeme, die Entscheidungen treffen, Dokumente verstehen und mit Kunden kommunizieren.</p>
+        <ul class="service-list">
+          <li data-i18n="services.s1.i1">KI-Agenten</li>
+          <li data-i18n="services.s1.i2">Automatisierung von Geschäftsprozessen</li>
+          <li data-i18n="services.s1.i3">ChatGPT- & LLM-Integration</li>
+          <li data-i18n="services.s1.i4">Intelligente Dokumentenverarbeitung</li>
+          <li data-i18n="services.s1.i5">E-Mail-Automatisierung</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02 / 03</div>
+        <h3 data-i18n="services.s2.title">Workflow-Automatisierung</h3>
+        <p data-i18n="services.s2.desc">Ihre Tools verbunden zu einem System, das ohne manuelle Eingriffe funktioniert.</p>
+        <ul class="service-list">
+          <li data-i18n="services.s2.i1">n8n</li>
+          <li data-i18n="services.s2.i2">Make</li>
+          <li data-i18n="services.s2.i3">API-Integrationen</li>
+          <li data-i18n="services.s2.i4">Webhooks</li>
+          <li data-i18n="services.s2.i5">Geschäftsworkflows</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03 / 03</div>
+        <h3 data-i18n="services.s3.title">Digitale Transformation</h3>
+        <p data-i18n="services.s3.desc">Strategische Beratung, um Ihr Unternehmen zukunftssicher aufzustellen.</p>
+        <ul class="service-list">
+          <li data-i18n="services.s3.i1">Prozessoptimierung</li>
+          <li data-i18n="services.s3.i2">Digitale Beratung</li>
+          <li data-i18n="services.s3.i3">Software-Auswahl</li>
+          <li data-i18n="services.s3.i4">Digitalisierung von Unternehmen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why" data-reveal>
+    <div class="section-head">
+      <div class="eyebrow" style="background:var(--accent-dim);color:var(--accent);"><span data-i18n="why.eyebrow">Warum wir</span></div>
+      <h2 data-i18n="why.h2">Kompetenz, die man spürt, bevor man sie erklärt bekommt</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <h3 data-i18n="why.c1.title">Individuelle Lösungen</h3>
+        <p data-i18n="why.c1.desc">Kein Baukasten — jede Automatisierung wird für Ihre Prozesse entwickelt.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <h3 data-i18n="why.c2.title">Schnelle Umsetzung</h3>
+        <p data-i18n="why.c2.desc">Erste funktionierende Systeme innerhalb weniger Wochen, nicht Monate.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 018 0v2"/></svg>
+        <h3 data-i18n="why.c3.title">Transparente Preise</h3>
+        <p data-i18n="why.c3.desc">Klare Angebote ohne versteckte Kosten oder endlose Nachverhandlung.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3 data-i18n="why.c4.title">Moderne KI-Technologien</h3>
+        <p data-i18n="why.c4.desc">Wir arbeiten mit den leistungsfähigsten aktuellen Modellen und Tools.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3 data-i18n="why.c5.title">Langfristiger Support</h3>
+        <p data-i18n="why.c5.desc">Wir betreuen und optimieren Ihre Systeme auch nach dem Launch.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- TECH BAND full width -->
+<section class="tech-band" id="tech" data-reveal>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span data-i18n="tech.eyebrow">Technologie-Stack</span></div>
+      <h2 data-i18n="tech.h2">Erprobte Werkzeuge, verlässlich kombiniert</h2>
+      <p data-i18n="tech.p">Wir setzen auf etablierte, produktionsreife Technologien — keine Experimente mit Ihren Geschäftsprozessen.</p>
+    </div>
+  </div>
+  <div class="tech-marquee">
+    <div class="tech-track" id="tech-track"></div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- PROCESS -->
+  <section id="process" data-reveal>
+    <div class="section-head">
+      <div class="eyebrow" style="background:var(--accent-dim);color:var(--accent);"><span data-i18n="process.eyebrow">Ablauf</span></div>
+      <h2 data-i18n="process.h2">Vom ersten Gespräch bis zum laufenden Betrieb</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-row">
+        <div class="process-idx">01</div>
+        <div><h3 data-i18n="process.s1.title">Discovery</h3><p data-i18n="process.s1.desc">Wir analysieren Ihre bestehenden Prozesse und identifizieren das größte Automatisierungspotenzial.</p></div>
+      </div>
+      <div class="process-row">
+        <div class="process-idx">02</div>
+        <div><h3 data-i18n="process.s2.title">Planung</h3><p data-i18n="process.s2.desc">Gemeinsam definieren wir Umfang, Architektur und einen realistischen Zeitplan.</p></div>
+      </div>
+      <div class="process-row">
+        <div class="process-idx">03</div>
+        <div><h3 data-i18n="process.s3.title">Umsetzung</h3><p data-i18n="process.s3.desc">Entwicklung und Integration der Automatisierung in Ihre bestehende Systemlandschaft.</p></div>
+      </div>
+      <div class="process-row">
+        <div class="process-idx">04</div>
+        <div><h3 data-i18n="process.s4.title">Optimierung</h3><p data-i18n="process.s4.desc">Wir testen, messen und verfeinern, bis das System zuverlässig läuft.</p></div>
+      </div>
+      <div class="process-row">
+        <div class="process-idx">05</div>
+        <div><h3 data-i18n="process.s5.title">Support</h3><p data-i18n="process.s5.desc">Laufende Betreuung, Weiterentwicklung und Ansprechpartner bei Fragen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" data-reveal>
+    <div class="section-head">
+      <div class="eyebrow" style="background:var(--accent-dim);color:var(--accent);"><span data-i18n="faq.eyebrow">FAQ</span></div>
+      <h2 data-i18n="faq.h2">Häufig gestellte Fragen</h2>
+    </div>
+    <div id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq.q1">Für welche Unternehmensgröße eignet sich das?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="faq.a1">Wir arbeiten vor allem mit kleinen und mittelständischen Unternehmen, die konkrete, wiederkehrende Prozesse automatisieren möchten — unabhängig von Branche oder Teamgröße.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq.q2">Wie lange dauert ein typisches Projekt?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="faq.a2">Kleinere Automatisierungen sind oft innerhalb von zwei bis drei Wochen einsatzbereit. Umfangreichere Digitalisierungsprojekte planen wir individuell mit Ihnen.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq.q3">Benötigen wir bereits vorhandene Software?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="faq.a3">Nein. Wir arbeiten mit Ihrer bestehenden Systemlandschaft und beraten Sie bei Bedarf auch zur Auswahl neuer Werkzeuge.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq.q4">Was kostet eine Automatisierungslösung?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p data-i18n="faq.a4">Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein transparentes, unverbindliches Angebot.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" data-reveal style="padding-top:20px;">
+    <div class="contact-cta">
+      <div>
+        <h2 data-i18n="contact.h2">Bereit, Ihre Prozesse zu automatisieren?</h2>
+        <p data-i18n="contact.p">Vereinbaren Sie ein kostenloses Erstgespräch. Wir zeigen Ihnen konkret, wo in Ihrem Unternehmen Automatisierung den größten Effekt hätte.</p>
+      </div>
+      <div class="contact-info">
+        <a href="mailto:michael@kalmykov-it.de">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+          michael@kalmykov-it.de
+        </a>
+        <a href="tel:+491705056339">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +49 170 505 6339
+        </a>
+        <a href="#contact" class="btn btn-primary" data-i18n="contact.cta">Beratungstermin buchen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-row">
+    <span data-i18n="footer.copy">© 2026 Kalmykov IT. Alle Rechte vorbehalten.</span>
+    <div class="footer-links">
+      <a href="#" data-i18n="footer.imprint">Impressum</a>
+      <a href="#" data-i18n="footer.privacy">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  de: {
+    "brand":"Kalmykov IT",
+    "nav.services":"Leistungen","nav.why":"Warum wir","nav.tech":"Technologie","nav.process":"Prozess","nav.faq":"FAQ","nav.cta":"Beratung anfragen",
+    "hero.eyebrow":"KI-Automatisierung für den deutschen Mittelstand",
+    "hero.h1":'Automatisierung, die <span class="accent">denkt</span> — nicht nur ausführt.',
+    "hero.sub":"Wir bauen KI-Agenten und Workflow-Systeme, die repetitive Arbeit übernehmen und Ihrem Team Zeit für das Wesentliche zurückgeben.",
+    "hero.cta1":"Kostenlose Erstberatung","hero.cta2":"Leistungen ansehen",
+    "hero.proof1":"Individuelle Lösungen","hero.proof2":"Transparente Preise","hero.proof3":"Made in Germany",
+    "services.eyebrow":"Leistungen","services.h2":"Drei Wege zu einem effizienteren Unternehmen",
+    "services.p":"Von einzelnen KI-Agenten bis zur vollständigen digitalen Transformation — wir passen den Umfang an Ihr Unternehmen an.",
+    "services.s1.title":"KI-Automatisierung","services.s1.desc":"Intelligente Systeme, die Entscheidungen treffen, Dokumente verstehen und mit Kunden kommunizieren.",
+    "services.s1.i1":"KI-Agenten","services.s1.i2":"Automatisierung von Geschäftsprozessen","services.s1.i3":"ChatGPT- & LLM-Integration","services.s1.i4":"Intelligente Dokumentenverarbeitung","services.s1.i5":"E-Mail-Automatisierung",
+    "services.s2.title":"Workflow-Automatisierung","services.s2.desc":"Ihre Tools verbunden zu einem System, das ohne manuelle Eingriffe funktioniert.",
+    "services.s2.i1":"n8n","services.s2.i2":"Make","services.s2.i3":"API-Integrationen","services.s2.i4":"Webhooks","services.s2.i5":"Geschäftsworkflows",
+    "services.s3.title":"Digitale Transformation","services.s3.desc":"Strategische Beratung, um Ihr Unternehmen zukunftssicher aufzustellen.",
+    "services.s3.i1":"Prozessoptimierung","services.s3.i2":"Digitale Beratung","services.s3.i3":"Software-Auswahl","services.s3.i4":"Digitalisierung von Unternehmen",
+    "why.eyebrow":"Warum wir","why.h2":"Kompetenz, die man spürt, bevor man sie erklärt bekommt",
+    "why.c1.title":"Individuelle Lösungen","why.c1.desc":"Kein Baukasten — jede Automatisierung wird für Ihre Prozesse entwickelt.",
+    "why.c2.title":"Schnelle Umsetzung","why.c2.desc":"Erste funktionierende Systeme innerhalb weniger Wochen, nicht Monate.",
+    "why.c3.title":"Transparente Preise","why.c3.desc":"Klare Angebote ohne versteckte Kosten oder endlose Nachverhandlung.",
+    "why.c4.title":"Moderne KI-Technologien","why.c4.desc":"Wir arbeiten mit den leistungsfähigsten aktuellen Modellen und Tools.",
+    "why.c5.title":"Langfristiger Support","why.c5.desc":"Wir betreuen und optimieren Ihre Systeme auch nach dem Launch.",
+    "tech.eyebrow":"Technologie-Stack","tech.h2":"Erprobte Werkzeuge, verlässlich kombiniert",
+    "tech.p":"Wir setzen auf etablierte, produktionsreife Technologien — keine Experimente mit Ihren Geschäftsprozessen.",
+    "process.eyebrow":"Ablauf","process.h2":"Vom ersten Gespräch bis zum laufenden Betrieb",
+    "process.s1.title":"Discovery","process.s1.desc":"Wir analysieren Ihre bestehenden Prozesse und identifizieren das größte Automatisierungspotenzial.",
+    "process.s2.title":"Planung","process.s2.desc":"Gemeinsam definieren wir Umfang, Architektur und einen realistischen Zeitplan.",
+    "process.s3.title":"Umsetzung","process.s3.desc":"Entwicklung und Integration der Automatisierung in Ihre bestehende Systemlandschaft.",
+    "process.s4.title":"Optimierung","process.s4.desc":"Wir testen, messen und verfeinern, bis das System zuverlässig läuft.",
+    "process.s5.title":"Support","process.s5.desc":"Laufende Betreuung, Weiterentwicklung und Ansprechpartner bei Fragen.",
+    "faq.eyebrow":"FAQ","faq.h2":"Häufig gestellte Fragen",
+    "faq.q1":"Für welche Unternehmensgröße eignet sich das?","faq.a1":"Wir arbeiten vor allem mit kleinen und mittelständischen Unternehmen, die konkrete, wiederkehrende Prozesse automatisieren möchten — unabhängig von Branche oder Teamgröße.",
+    "faq.q2":"Wie lange dauert ein typisches Projekt?","faq.a2":"Kleinere Automatisierungen sind oft innerhalb von zwei bis drei Wochen einsatzbereit. Umfangreichere Digitalisierungsprojekte planen wir individuell mit Ihnen.",
+    "faq.q3":"Benötigen wir bereits vorhandene Software?","faq.a3":"Nein. Wir arbeiten mit Ihrer bestehenden Systemlandschaft und beraten Sie bei Bedarf auch zur Auswahl neuer Werkzeuge.",
+    "faq.q4":"Was kostet eine Automatisierungslösung?","faq.a4":"Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein transparentes, unverbindliches Angebot.",
+    "contact.h2":"Bereit, Ihre Prozesse zu automatisieren?",
+    "contact.p":"Vereinbaren Sie ein kostenloses Erstgespräch. Wir zeigen Ihnen konkret, wo in Ihrem Unternehmen Automatisierung den größten Effekt hätte.",
+    "contact.cta":"Beratungstermin buchen",
+    "footer.copy":"© 2026 Kalmykov IT. Alle Rechte vorbehalten.","footer.imprint":"Impressum","footer.privacy":"Datenschutz"
+  },
+  en: {
+    "brand":"Kalmykov IT",
+    "nav.services":"Services","nav.why":"Why us","nav.tech":"Technology","nav.process":"Process","nav.faq":"FAQ","nav.cta":"Book a consultation",
+    "hero.eyebrow":"AI automation for growing businesses",
+    "hero.h1":'Automation that <span class="accent">thinks</span> — not just executes.',
+    "hero.sub":"We build AI agents and workflow systems that take over repetitive work and give your team time back for what matters.",
+    "hero.cta1":"Free initial consultation","hero.cta2":"View services",
+    "hero.proof1":"Custom-built solutions","hero.proof2":"Transparent pricing","hero.proof3":"Based in Germany",
+    "services.eyebrow":"Services","services.h2":"Three paths to a more efficient business",
+    "services.p":"From individual AI agents to full digital transformation — we scale the engagement to fit your company.",
+    "services.s1.title":"AI Automation","services.s1.desc":"Intelligent systems that make decisions, understand documents, and communicate with customers.",
+    "services.s1.i1":"AI agents","services.s1.i2":"Business process automation","services.s1.i3":"ChatGPT & LLM integration","services.s1.i4":"Intelligent document processing","services.s1.i5":"Email automation",
+    "services.s2.title":"Workflow Automation","services.s2.desc":"Your tools connected into one system that runs without manual intervention.",
+    "services.s2.i1":"n8n","services.s2.i2":"Make","services.s2.i3":"API integrations","services.s2.i4":"Webhooks","services.s2.i5":"Business workflows",
+    "services.s3.title":"Digital Transformation","services.s3.desc":"Strategic consulting to future-proof your business.",
+    "services.s3.i1":"Process optimization","services.s3.i2":"Digital consulting","services.s3.i3":"Software selection","services.s3.i4":"Business digitalization",
+    "why.eyebrow":"Why us","why.h2":"Expertise you can feel before it's explained",
+    "why.c1.title":"Custom-built solutions","why.c1.desc":"No templates — every automation is designed around your actual process.",
+    "why.c2.title":"Fast implementation","why.c2.desc":"First working systems live within weeks, not months.",
+    "why.c3.title":"Transparent pricing","why.c3.desc":"Clear proposals with no hidden costs or endless renegotiation.",
+    "why.c4.title":"Modern AI technologies","why.c4.desc":"We work with the most capable current models and tools.",
+    "why.c5.title":"Long-term support","why.c5.desc":"We maintain and improve your systems well after launch.",
+    "tech.eyebrow":"Technology stack","tech.h2":"Proven tools, combined reliably",
+    "tech.p":"We build on established, production-grade technology — not experiments with your business processes.",
+    "process.eyebrow":"Process","process.h2":"From first conversation to ongoing operation",
+    "process.s1.title":"Discovery","process.s1.desc":"We analyze your existing processes and identify the highest-impact automation opportunities.",
+    "process.s2.title":"Planning","process.s2.desc":"Together we define scope, architecture, and a realistic timeline.",
+    "process.s3.title":"Implementation","process.s3.desc":"We build and integrate the automation into your existing systems.",
+    "process.s4.title":"Optimization","process.s4.desc":"We test, measure, and refine until the system runs reliably.",
+    "process.s5.title":"Support","process.s5.desc":"Ongoing maintenance, improvements, and a direct point of contact.",
+    "faq.eyebrow":"FAQ","faq.h2":"Frequently asked questions",
+    "faq.q1":"What company size is this for?","faq.a1":"We mainly work with small and mid-sized businesses looking to automate specific, recurring processes — regardless of industry or team size.",
+    "faq.q2":"How long does a typical project take?","faq.a2":"Smaller automations are often live within two to three weeks. Larger digitalization projects we plan individually with you.",
+    "faq.q3":"Do we need existing software in place?","faq.a3":"No. We work with your existing systems and can also advise on selecting new tools where needed.",
+    "faq.q4":"What does an automation solution cost?","faq.a4":"It depends on scope. After a free initial call, you'll receive a transparent, no-obligation proposal.",
+    "contact.h2":"Ready to automate your processes?",
+    "contact.p":"Book a free initial call. We'll show you exactly where automation would have the biggest impact on your business.",
+    "contact.cta":"Book a consultation",
+    "footer.copy":"© 2026 Kalmykov IT. All rights reserved.","footer.imprint":"Imprint","footer.privacy":"Privacy Policy"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.getElementById('btn-de').classList.toggle('active', lang==='de');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(i18n[lang][key] !== undefined){ el.innerHTML = i18n[lang][key]; }
+  });
+  localStorage && null; // no-op, artifacts avoid localStorage
+}
+
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>{
+    el.classList.remove('open');
+    el.querySelector('.faq-a').style.maxHeight = null;
+  });
+  if(!wasOpen){
+    item.classList.add('open');
+    const a = item.querySelector('.faq-a');
+    a.style.maxHeight = a.scrollHeight + 'px';
+  }
+}
+
+// TECH MARQUEE
+const techs = [
+  { name:"OpenAI", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c1.9 0 3.5 1.1 4.3 2.7 1.8-.2 3.6.6 4.6 2.3 1 1.7.9 3.7-.1 5.2.9 1.7.7 3.8-.6 5.3-1.3 1.5-3.3 2-5.1 1.5-.9 1.6-2.6 2.5-4.4 2.5s-3.5-.9-4.4-2.5c-1.8.5-3.8 0-5.1-1.5-1.3-1.5-1.5-3.6-.6-5.3-1-1.5-1.1-3.5-.1-5.2 1-1.7 2.8-2.5 4.6-2.3.8-1.6 2.4-2.7 4.3-2.7 0-2 0 2 0 2 0-2 0 2 0 2z" stroke="#E7EAF0" stroke-width="1.3"/><circle cx="12" cy="12" r="2.6" fill="#E7EAF0"/></svg>' },
+  { name:"Claude", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2 2M7.6 16.4l-2 2M18.4 18.4l-2-2M7.6 7.6l-2-2" stroke="#D97757" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="#D97757"/></svg>' },
+  { name:"Gemini", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c0 4.5 3.2 8 7.5 8-4.3 0-7.5 3.5-7.5 8 0-4.5-3.2-8-7.5-8C8.8 11 12 7.5 12 3z" fill="url(#gg)"/><defs><linearGradient id="gg" x1="4.5" y1="3" x2="19.5" y2="19"><stop stop-color="#4C8DF6"/><stop offset="1" stop-color="#A46CF2"/></linearGradient></defs></svg>' },
+  { name:"n8n", svg:'<svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="2.6" stroke="#EA4B71" stroke-width="1.5"/><circle cx="19" cy="6" r="2.6" stroke="#EA4B71" stroke-width="1.5"/><circle cx="19" cy="18" r="2.6" stroke="#EA4B71" stroke-width="1.5"/><path d="M7.4 11 16.6 6.8M7.4 13 16.6 17.2" stroke="#EA4B71" stroke-width="1.4"/></svg>' },
+  { name:"Make", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M8 12a4 4 0 118 0 4 4 0 01-8 0z" stroke="#6D00CC" stroke-width="1.6"/><path d="M2 12h3.6M18.4 12H22" stroke="#6D00CC" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  { name:"Python", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c-2.4 0-4.3.4-4.3 2.5v2.7h4.4v.6H5.6C3.5 8.3 2 9 2 12s1.5 3.7 3.6 3.7h1.5v-2.3c0-2.4 2.1-4.5 4.5-4.5h3.9c1.7 0 3-1.4 3-3V5c0-1.6-1.5-2.5-4.3-2.5H12z" fill="#3776AB"/><path d="M12 21.5c2.4 0 4.3-.4 4.3-2.5v-2.7h-4.4v-.6h6.5c2.1 0 3.6-.7 3.6-3.7s-1.5-3.7-3.6-3.7h-1.5V10.6c0 2.4-2.1 4.5-4.5 4.5H8.5c-1.7 0-3 1.4-3 3V19c0 1.6 1.5 2.5 4.3 2.5H12z" fill="#FFD43B"/></svg>' },
+  { name:"JavaScript", svg:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#F0DB4F"/><path d="M12.7 18.3c.3.6.8 1 1.6 1 .7 0 1.1-.3 1.1-.8 0-.6-.4-.8-1.3-1.2l-.4-.2c-1.3-.5-2.2-1.2-2.2-2.6 0-1.3 1-2.3 2.5-2.3 1.1 0 1.9.4 2.4 1.4l-1.3.9c-.3-.5-.6-.7-1.1-.7-.5 0-.8.3-.8.7 0 .5.3.7 1.1 1.1l.4.2c1.5.6 2.4 1.3 2.4 2.8 0 1.6-1.2 2.5-2.9 2.5-1.6 0-2.6-.8-3.1-1.8l1.4-.9zM7 18.2c.3.5.5.9 1.1.9.6 0 1-.2 1-1.1v-5.7h1.7v5.7c0 1.8-1 2.6-2.6 2.6-1.4 0-2.2-.7-2.6-1.6L7 18.2z" fill="#0B0D12"/></svg>' },
+  { name:"TypeScript", svg:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#3178C6"/><path d="M13 11h5v1.5h-1.7V19h-1.7v-6.5H13V11zM10.9 13.2c-.3-.4-.7-.6-1.2-.6-.6 0-.9.3-.9.7 0 .4.3.6 1.1 1l.3.1c1.4.6 2.1 1.2 2.1 2.4 0 1.4-1.1 2.3-2.6 2.3-1.2 0-2.1-.5-2.6-1.5l1.3-.8c.3.5.6.7 1.2.7.6 0 .9-.3.9-.7 0-.5-.3-.7-1.1-1.1l-.3-.1c-1.3-.5-2-1.1-2-2.4 0-1.3 1-2.2 2.5-2.2 1 0 1.8.4 2.3 1.3l-1 .9z" fill="#fff"/></svg>' },
+  { name:"Docker", svg:'<svg viewBox="0 0 24 24" fill="#2496ED"><path d="M22 10.3c-.5-.4-1.5-.5-2.3-.4-.1-.7-.5-1.3-1.1-1.8l-.4-.3-.3.4c-.4.5-.5 1.3-.4 1.9-.1 0-.1.1-.2.1-.4.2-.9.3-1.4.3H2.6c-.2.8-.2 3.4 1.5 5.4 1.3 1.5 3.2 2.3 5.8 2.3 5.5 0 9.6-2.5 11.5-7.2.8 0 2.4 0 3.2-1.6.1-.1-.1-.2.1-.4l-.7-.7zM6 12H4.5v1.5H6V12zm2.4 0H6.9v1.5h1.5V12zm2.4 0H9.3v1.5h1.5V12zm2.4 0h-1.5v1.5h1.5V12zM8.4 9.6H6.9v1.5h1.5V9.6zm2.4 0H9.3v1.5h1.5V9.6zm2.4 0h-1.5v1.5h1.5V9.6zm0-2.4h-1.5V8.7h1.5V7.2z"/></svg>' },
+  { name:"PostgreSQL", svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-4.5 0-7.5 3.2-7.5 8 0 4.2 2 7 4.3 8.6.4.3 1 0 1-.5v-2.4c-1.7-.4-2.6-1.5-2.9-2.9-.1-.4.2-.7.6-.6.9.2 1.7-.1 2-.8" stroke="#336791" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3c4.5 0 7.5 3.2 7.5 8 0 1.1-.1 2-.4 2.8" stroke="#336791" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.5" cy="14.5" r="1.6" stroke="#336791" stroke-width="1.3"/></svg>' },
+  { name:"REST API", svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#2F5FF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 12l5 8M16 4l5 8-5 8"/><path d="M13.5 4.5l-3 15"/></svg>' },
+  { name:"Microsoft 365", svg:'<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.2" height="8.2" fill="#F35325"/><rect x="13.3" y="2.5" width="8.2" height="8.2" fill="#81BC06"/><rect x="2.5" y="13.3" width="8.2" height="8.2" fill="#05A6F0"/><rect x="13.3" y="13.3" width="8.2" height="8.2" fill="#FFBA08"/></svg>' }
+];
+const track = document.getElementById('tech-track');
+if(track){
+  const cardsHTML = techs.map(t => `<div class="tech-card">${t.svg}<span>${t.name}</span></div>`).join('');
+  track.innerHTML = cardsHTML + cardsHTML; // duplicate for seamless loop
+}
+
+// scroll reveal
+const revealEls = document.querySelectorAll('[data-reveal]');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
